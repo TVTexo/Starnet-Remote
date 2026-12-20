@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <title>Starnet Remote</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #101820;
+      color: #eef4f7;
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 18% 0%, #203440 0, transparent 48%), #101820;
+    }
+    main { width: min(1120px, 100% - 40px); margin: 0 auto; padding: 46px 0 64px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 36px; }
+    .brand { display: flex; align-items: center; gap: 13px; }
+    .brand-mark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; color: #101820; background: #71e0c0; font-size: 22px; font-weight: 800; }
+    h1 { margin: 0; font-size: 19px; letter-spacing: .01em; }
+    .subtitle { color: #91a6b0; font-size: 13px; margin-top: 3px; }
+    .badge { color: #a7b8bf; border: 1px solid #35454d; border-radius: 999px; padding: 8px 12px; font-size: 12px; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 22px; align-items: start; }
+    .card { border: 1px solid #293941; background: #18242c; border-radius: 18px; padding: 23px; box-shadow: 0 18px 50px #0002; }
+    .card h2 { font-size: 16px; margin: 0; }
+    .muted { color: #91a6b0; font-size: 13px; line-height: 1.55; }
+    .connection { display: flex; justify-content: space-between; align-items: start; gap: 15px; }
+    .connection p { margin: 7px 0 0; }
+    .button { border: 0; border-radius: 10px; padding: 10px 15px; color: #0c211d; background: #71e0c0; font: inherit; font-size: 13px; font-weight: 650; cursor: pointer; transition: transform .12s, background .12s; }
+    .button:hover { background: #8aefd2; transform: translateY(-1px); }
+    .button:disabled { opacity: .55; cursor: wait; transform: none; }
+    .connection-list { display: grid; gap: 12px; margin-top: 22px; }
+    .connection-item { display: flex; gap: 13px; padding: 15px; border: 1px solid #2a3a43; border-radius: 13px; background: #131e25; }
+    .icon { width: 34px; height: 34px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 10px; color: #71e0c0; background: #203a3b; font-size: 17px; }
+    .connection-item h3 { margin: 0 0 4px; font-size: 14px; }
+    .connection-item p { margin: 0; }
+    .state { display: inline-flex; gap: 7px; align-items: center; color: #a4b5bc; font-size: 11px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #d3a95f; }
+    .remote-card { text-align: center; }
+    .remote-card > p { margin: 7px 0 20px; }
+    .remote { width: 204px; margin: 0 auto; padding: 18px 17px 20px; border: 1px solid #35444a; border-radius: 32px; background: linear-gradient(145deg, #26343b, #182228); box-shadow: inset 0 1px #ffffff12, 0 18px 35px #0004; }
+    .remote-brand { color: #8b9da5; font-size: 9px; letter-spacing: .16em; margin: 0 0 18px; }
+    .remote-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .key { aspect-ratio: 1; border: 1px solid #38474e; border-radius: 50%; color: #b7c3c8; background: #202c32; font-size: 13px; font-weight: 650; }
+    .key.wide { grid-column: span 3; aspect-ratio: auto; height: 32px; border-radius: 12px; color: #91a2a9; font-size: 10px; letter-spacing: .08em; }
+    .key:disabled { opacity: .67; cursor: not-allowed; }
+    .protocol-note { margin: 20px 0 0; padding: 12px; border-radius: 11px; color: #dbc48d; background: #3a3224; font-size: 12px; line-height: 1.5; text-align: left; }
+    .devices { margin-top: 22px; }
+    .devices h2 { margin-bottom: 12px; }
+    .device { border-top: 1px solid #293941; padding: 12px 0; text-align: left; }
+    .device strong { display: block; font-size: 13px; overflow-wrap: anywhere; }
+    .device span { display: block; color: #91a6b0; font-size: 11px; margin-top: 4px; overflow-wrap: anywhere; }
+    .empty { color: #91a6b0; font-size: 13px; padding: 8px 0; }
+    footer { color: #788d97; text-align: center; margin-top: 25px; font-size: 11px; }
+    @media (max-width: 760px) {
+      main { width: min(100% - 28px, 520px); padding-top: 25px; }
+      .layout { grid-template-columns: 1fr; }
+      header { margin-bottom: 22px; }
+      .badge { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <div>
+          <h1>Starnet Remote</h1>
+          <div class="subtitle">2080 Pro Max · PC companion</div>
+        </div>
+      </div>
+      <div class="badge">LOCAL NETWORK ONLY</div>
+    </header>
+    <div class="layout">
+      <section class="card">
+        <div class="connection">
+          <div>
+            <h2>Find your receiver</h2>
+            <p class="muted">Your PC and receiver should be on the same Wi-Fi network.</p>
+          </div>
+          <button class="button" id="discover">Scan Wi-Fi</button>
+        </div>
+        <div class="connection-list">
+          <div class="connection-item">
+            <div class="icon">⌁</div>
+            <div>
+              <h3>Wi-Fi / local network</h3>
+              <div class="state"><span class="dot"></span><span id="wifi-state">Ready to scan</span></div>
+            </div>
+          </div>
+          <div class="connection-item">
+            <div class="icon">ᛒ</div>
+            <div>
+              <h3>Bluetooth</h3>
+              <p class="muted">Discovery support is not wired up yet.</p>
+            </div>
+          </div>
+        </div>
+        <div class="devices" id="devices" hidden>
+          <h2>Network devices found</h2>
+          <div id="device-list"></div>
+        </div>
+      </section>
+      <section class="card remote-card">
+        <h2>Remote controls</h2>
+        <p class="muted">Controls appear here while we identify the receiver protocol.</p>
+        <div class="remote" aria-label="Preview of the remote control">
+          <div class="remote-brand">STARNET · 2080 PRO MAX</div>
+          <div class="remote-grid">
+            <button class="key wide" disabled>POWER</button>
+            <button class="key" disabled>⟲</button><button class="key" disabled>▲</button><button class="key" disabled>⟳</button>
+            <button class="key" disabled>◀</button><button class="key" disabled>OK</button><button class="key" disabled>▶</button>
+            <button class="key" disabled>MENU</button><button class="key" disabled>▼</button><button class="key" disabled>BACK</button>
+            <button class="key wide" disabled>VOL −　　MUTE　　VOL +</button>
+            <button class="key wide" disabled>1　　2　　3</button>
+            <button class="key wide" disabled>4　　5　　6</button>
+            <button class="key wide" disabled>7　　8　　9</button>
+            <button class="key wide" disabled>INFO　　 0　　 EXIT</button>
+          </div>
+        </div>
+        <div class="protocol-note">The receiver's Wi-Fi/Bluetooth command format is not yet known. Buttons are intentionally inactive until we can confirm it, so no commands are guessed or sent.</div>
+      </section>
+    </div>
+    <footer>This app only uses standard SSDP discovery on your local network.</footer>
+  </main>
+  <script>
+    const scanButton = document.querySelector("#discover");
+    const state = document.querySelector("#wifi-state");
+    const deviceArea = document.querySelector("#devices");
+    const deviceList = document.querySelector("#device-list");
+    scanButton.addEventListener("click", async () => {
+      scanButton.disabled = true;
+      state.textContent = "Scanning for up to 3 seconds…";
+      deviceArea.hidden = true;
+      try {
+        const response = await fetch("/api/discover");
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Discovery failed.");
+        state.textContent = result.devices.length
+          ? `${result.devices.length} network device${result.devices.length === 1 ? "" : "s"} found`
+          : "No SSDP devices found";
+        deviceList.replaceChildren();
+        if (result.devices.length) {
+          for (const device of result.devices) {
+            const row = document.createElement("div");
+            row.className = "device";
+            const name = document.createElement("strong");
+            name.textContent = device.server || device.usn || "Unidentified device";
+            const detail = document.createElement("span");
+            detail.textContent = [device.address, device.location].filter(Boolean).join(" · ");
+            row.append(name, detail);
+            deviceList.append(row);
+          }
+        } else {
+          const empty = document.createElement("div");
+          empty.className = "empty";
+          empty.textContent = "No SSDP responses. The receiver may use a different discovery method or may not be on this network.";
+          deviceList.append(empty);
+        }
+        deviceArea.hidden = false;
+      } catch (error) {
+        state.textContent = "Scan failed";
+        deviceList.replaceChildren();
+        const message = document.createElement("div");
+        message.className = "empty";
+        message.textContent = error.message;
+        deviceList.append(message);
+        deviceArea.hidden = false;
+      } finally {
+        scanButton.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
